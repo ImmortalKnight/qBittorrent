@@ -168,6 +168,7 @@ QVariant TransferListModel::headerData(const int section, const Qt::Orientation 
             case TR_STATUS: return tr("Status", "Torrent status (e.g. downloading, seeding, stopped)");
             case TR_SEEDS: return tr("Seeds", "i.e. full sources (often untranslated)");
             case TR_PEERS: return tr("Peers", "i.e. partial sources (often untranslated)");
+            case TR_SEEDS_PEERS: return tr("Seeds/Peers", "i.e. full sources / partial sources");
             case TR_DLSPEED: return tr("Down Speed", "i.e: Download speed");
             case TR_UPSPEED: return tr("Up Speed", "i.e: Upload speed");
             case TR_RATIO: return tr("Ratio", "Share ratio");
@@ -226,6 +227,7 @@ QVariant TransferListModel::headerData(const int section, const Qt::Orientation 
             case TR_ETA:
             case TR_SEEDS:
             case TR_PEERS:
+            case TR_SEEDS_PEERS:
             case TR_UPSPEED:
             case TR_DLSPEED:
             case TR_UPLIMIT:
@@ -389,6 +391,15 @@ QString TransferListModel::displayValue(const BitTorrent::Torrent *torrent, cons
         return amountString(torrent->seedsCount(), torrent->totalSeedsCount());
     case TR_PEERS:
         return amountString(torrent->leechsCount(), torrent->totalLeechersCount());
+    case TR_SEEDS_PEERS:
+        if (hideValues && (torrent->seedsCount() == 0) && (torrent->totalSeedsCount() == 0)
+            && (torrent->leechsCount() == 0) && (torrent->totalLeechersCount() == 0))
+            return {};
+        return u"%1 (%2) / %3 (%4)"_s.arg(
+            QString::number(torrent->seedsCount()),
+            QString::number(torrent->totalSeedsCount()),
+            QString::number(torrent->leechsCount()),
+            QString::number(torrent->totalLeechersCount()));
     case TR_DLSPEED:
         return unitString(torrent->downloadPayloadRate(), true);
     case TR_UPSPEED:
@@ -476,6 +487,8 @@ QVariant TransferListModel::internalValue(const BitTorrent::Torrent *torrent, co
         return !alt ? torrent->seedsCount() : torrent->totalSeedsCount();
     case TR_PEERS:
         return !alt ? torrent->leechsCount() : torrent->totalLeechersCount();
+    case TR_SEEDS_PEERS:
+        return !alt ? torrent->seedsCount() : torrent->leechsCount();
     case TR_DLSPEED:
         return torrent->downloadPayloadRate();
     case TR_UPSPEED:
