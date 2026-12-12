@@ -251,6 +251,7 @@ int TransferListSortModel::compare(const QModelIndex &left, const QModelIndex &r
     case TransferListModel::TR_RATIO:
     case TransferListModel::TR_RATIO_LIMIT:
     case TransferListModel::TR_POPULARITY:
+    case TransferListModel::TR_SEEDS_PEERS:
         return customCompare(leftValue.toReal(), rightValue.toReal());
 
     case TransferListModel::TR_STATUS:
@@ -275,7 +276,6 @@ int TransferListSortModel::compare(const QModelIndex &left, const QModelIndex &r
 
     case TransferListModel::TR_PEERS:
     case TransferListModel::TR_SEEDS:
-    case TransferListModel::TR_SEEDS_PEERS:
         {
             // Active peers/seeds take precedence over total peers/seeds
             const auto activeL = leftValue.toInt();
