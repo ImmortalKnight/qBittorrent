@@ -184,6 +184,8 @@ jobs:
           copy build/qbittorrent.exe upload/qBittorrent
           copy build/qbittorrent.pdb upload/qBittorrent
           copy dist/windows/qt.conf upload/qBittorrent
+          mkdir upload/qBittorrent/themes
+          copy dist/windows/themes/Nightseed-Modded.qbtheme upload/qBittorrent/themes
           # runtimes
           copy "${{ env.Qt_ROOT_DIR }}/bin/Qt6Core.dll" upload/qBittorrent
           copy "${{ env.Qt_ROOT_DIR }}/bin/Qt6Gui.dll" upload/qBittorrent
